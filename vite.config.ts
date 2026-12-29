@@ -10,6 +10,11 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
     ],
+    build: {
+      rolldownOptions: {
+        input: ['index.html', 'datenschutz/index.html'],
+      },
+    },
     resolve: {
       alias: {
         '~': path.resolve(__dirname, './src'),

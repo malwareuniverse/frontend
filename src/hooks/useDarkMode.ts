@@ -16,10 +16,8 @@ export function useDarkMode() {
     const root = window.document.documentElement;
     if (isDark) {
       root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
     }
   }, [isDark]);
 
@@ -34,7 +32,12 @@ export function useDarkMode() {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
-  const toggleDarkMode = () => setIsDark((prev) => !prev);
+  // Only persist an explicit choice; the privacy policy relies on this.
+  const toggleDarkMode = () => {
+    const next = !isDark;
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setIsDark(next);
+  };
 
   return { isDark, toggleDarkMode };
 }

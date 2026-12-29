@@ -14,6 +14,7 @@ import { useWeaviateCollections } from "~/hooks/useWeaviateCollections";
 import { Accordion } from "./components/Accordion";
 import { ExplanationContent } from "./components/ExplanationContent";
 import FetchControls from "./components/FetchControls";
+import { Footer } from "./components/Footer";
 import SelectedPointDetails from "./components/SelectedPointDetails";
 import StatusAlert from "./components/StatusAlert";
 import VisualizationPanel from "./components/VisualizationPanel";
@@ -287,6 +288,7 @@ export default function FastAPIDataPage() {
           </div>
         </main>
       </div>
+      <Footer />
     </div>
   );
 }
